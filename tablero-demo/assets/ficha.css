@@ -1,0 +1,78 @@
+/* Ficha: panel lateral (assets/ficha.js). Escritorio: fijo a la derecha; celular: pantalla completa;
+   kiosco: dentro del lienzo de 1920×1080 (escala con él), letra mínima de 18 px. */
+.fi-capa { position: fixed; inset: 0; z-index: 40; }
+.fi-capa[hidden] { display: none; }
+.fi-fondo { position: absolute; inset: 0; background: rgba(22, 32, 43, .45); }
+.fi-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--panel); box-shadow: -8px 0 24px rgba(22, 32, 43, .18);
+  overflow-y: auto; overscroll-behavior: contain; }
+.fi-cont { padding: 22px 24px 32px; display: flex; flex-direction: column; gap: 16px; }
+.fi-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.fi-h h2 { font-size: 22px; font-weight: 750; line-height: 1.25; margin-top: 4px; }
+.fi-e { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+.fi-x { width: var(--toque); height: var(--toque); border-radius: 50%; border: 1px solid var(--line2); background: #fff; display: grid; place-items: center; cursor: pointer; flex: none; }
+.fi-volver { align-self: flex-start; min-height: var(--toque); padding: 0 14px; border-radius: 10px; border: 1px solid var(--line2); background: #fff; font-weight: 600; cursor: pointer; }
+.fi-v { display: flex; align-items: baseline; gap: 8px; }
+.fi-v .n { font-size: 46px; font-weight: 700; letter-spacing: -.02em; }
+.fi-v .u { font-size: 18px; font-weight: 600; color: var(--ink2); }
+.fi-nota { font-size: 14px; color: var(--ink2); }
+.fi-estado .pill { font-size: 14px; padding: 6px 12px; white-space: normal; }
+.fi-hist { display: flex; gap: 14px; align-items: flex-end; }
+.fi-hist-c { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.fi-hist-b { width: 52px; background: var(--data4); border-radius: 4px 4px 0 0; }
+.fi-hist-c.ult .fi-hist-b { background: var(--data); }
+.fi-hist-l { font-size: 12.5px; color: var(--ink2); }
+.fi-hist-l small { display: block; color: var(--ink3); }
+.fi-frase { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.fi-frase p { font-size: 16px; line-height: 1.45; }
+.fi-m { font-size: 12.5px; color: var(--ink3); }
+.fi-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.fi-acciones .btn.on { background: var(--data-bg); border-color: var(--data3); }
+.fi-sec { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.fi-sec h3 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.fi-cuenta { font-family: var(--mono); font-size: 13px; background: var(--panel2); border-radius: 999px; padding: 1px 8px; }
+.fi-dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 14px; margin: 0; font-size: 14px; }
+.fi-dl dt { color: var(--ink3); }
+.fi-dl dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.fi-lista { display: flex; flex-direction: column; }
+.fi-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; min-height: 56px; padding: 8px 4px; border: 0;
+  border-top: 1px solid var(--line); background: transparent; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
+div.fi-fila { cursor: default; }
+button.fi-fila:hover { background: #fff; }
+.fi-fila-t b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.fi-fila-t small { display: block; font-size: 12.5px; color: var(--ink3); }
+.fi-fila-d { font-size: 13.5px; white-space: nowrap; }
+.fi-chev { font-size: 22px; color: var(--ink3); }
+.fi-traza { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+.fi-traza li { position: relative; display: flex; flex-direction: column; gap: 2px; padding-top: 22px; font-size: 13px; }
+.fi-traza li::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 3px; background: var(--track); }
+.fi-traza li.si::before { background: var(--data); }
+.fi-punto { position: absolute; top: 0; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--panel); border: 3px solid var(--line2); }
+.fi-traza li.si .fi-punto { border-color: var(--data); background: var(--data); }
+.fi-traza small { color: var(--ink3); }
+/* señal de que algo se puede tocar */
+[data-lista], [data-item] { cursor: pointer; }
+tr.click:hover td { background: #fff; }
+@media (max-width: 760px) { .fi-panel { width: 100vw; } }
+
+/* Kiosco: el panel vive dentro del lienzo (escala con él) */
+.k .fi-capa { position: absolute; z-index: 30; }
+.k .fi-panel { width: 760px; }
+.k .fi-cont { padding: 28px 32px 36px; gap: 18px; }
+.k .fi-e { font-size: 18px; }
+.k .fi-h h2 { font-size: 32px; }
+.k .fi-x, .k .fi-volver { min-height: 56px; width: auto; min-width: 56px; font-size: 20px; }
+.k .fi-v .n { font-size: 64px; }
+.k .fi-v .u { font-size: 24px; }
+.k .fi-nota, .k .fi-estado .pill { font-size: 19px; }
+.k .fi-hist-b { width: 80px; }
+.k .fi-hist-l { font-size: 19px; }
+.k .fi-sec h3 { font-size: 22px; }
+.k .fi-cuenta { font-size: 18px; }
+.k .fi-dl { font-size: 20px; grid-template-columns: 200px minmax(0, 1fr); }
+.k .fi-fila { min-height: 72px; }
+.k .fi-fila-t b { font-size: 20px; }
+.k .fi-fila-t small, .k .fi-fila-d { font-size: 18px; }
+.k .fi-traza li { font-size: 19px; }
+.k .fi-traza small { font-size: 18px; }
+.k .pend { font-size: 19px; }
+.k .fi-panel .pill { font-size: 18px; }

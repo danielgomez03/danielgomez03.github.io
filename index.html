@@ -81,6 +81,8 @@
   .more article{border-left:4px solid var(--c,var(--river));padding-left:20px}
   .more h3{margin:0 0 6px;font-size:1.2rem}
   .more p{margin:0 0 8px}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .shots img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
   .status{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ink);background:var(--amber);padding:2px 9px;border-radius:999px;margin-bottom:8px}
   @media (max-width:760px){.more{grid-template-columns:1fr}}
 
@@ -207,7 +209,8 @@
         <article style="--c:var(--river)">
           <h3><span lang="es">Tablero ejecutivo para la Secretaría de Gobierno de Cali</span><span lang="en">Executive dashboard for Cali's Government Office</span></h3>
           <p><span lang="es">Tablero para el despacho del Secretario de Gobierno, pensado para pantalla táctil y celular: prestadores de servicios, proyectos de acuerdo con el Concejo, empréstito y obras de infraestructura.</span><span lang="en">Dashboard for the Secretary of Government's office, built for a touch screen and mobile: service contractors, City Council agreements, public loan and infrastructure works.</span></p>
-          <p class="stack"><span lang="es">Proyecto institucional; datos reales no públicos.</span><span lang="en">Institutional project; real data is not public.</span></p>
+          <p class="stack">HTML · JavaScript · ECharts · Python (ETL de SECOP II, CUIPO y Concejo)</p>
+          <a class="btn primary" href="tablero-demo/app.html" target="_blank" rel="noopener"><span lang="es">Ver la demo (datos ficticios)</span><span lang="en">Open the demo (mock data)</span></a>
         </article>
         <article style="--c:var(--valle)">
           <h3><span lang="es">Habilitación de personal en React</span><span lang="en">Personnel vetting app in React</span></h3>
@@ -232,6 +235,11 @@
             <a href="https://eimas.com.co" target="_blank" rel="noopener">EIMAS</a>,
             <a href="https://serenehomecleaning.com" target="_blank" rel="noopener">Serene Home Cleaning</a>,
             <a href="https://sucursales.granlangostino.com" target="_blank" rel="noopener">Gran Langostino</a>.</p>
+          <div class="shots">
+            <a href="https://eimas.com.co" target="_blank" rel="noopener"><img src="img/daka-eimas.jpg" alt="Sitio web corporativo de EIMAS" loading="lazy" width="900" height="675"></a>
+            <a href="https://serenehomecleaning.com" target="_blank" rel="noopener"><img src="img/daka-serene.jpg" alt="Sitio web de Serene Home Cleaning" loading="lazy" width="900" height="675"></a>
+            <a href="https://sucursales.granlangostino.com" target="_blank" rel="noopener"><img src="img/daka-granlangostino.jpg" alt="Sitio de sucursales de Gran Langostino" loading="lazy" width="900" height="675"></a>
+          </div>
         </article>
         <article style="--c:var(--valle)">
           <h3>1337 Elite Gaming Store</h3>
