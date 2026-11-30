@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Gómez Sermeño · Data Analyst & Full Stack Developer</title>
+<meta name="description" content="Analista de datos y desarrollador full stack en Cali, Colombia. Power BI, SQL, Python, ETL y React. Maestría en Ciencia de Datos e IA en curso.">
+<meta property="og:title" content="Daniel Gómez Sermeño · Data Analyst & Full Stack Developer">
+<meta property="og:description" content="Tableros en Power BI, pipelines ETL en Python y aplicaciones web en React.">
+<meta property="og:image" content="https://danielgomez03.github.io/img/etl-tasa.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F6F7; --ink:#14212B; --river:#134B6B; --valle:#2E7D5B;
+    --amber:#E3A72F; --muted:#56656F; --line:#D3DDE2;
+    --measure:68ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;font-size:1.0625rem;line-height:1.6}
+  a{color:var(--river);text-underline-offset:3px}
+  a:hover{color:var(--valle)}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:2px}
+  html[data-lang="es"] [lang="en"], html[data-lang="en"] [lang="es"]{display:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* top bar */
+  header.bar{position:sticky;top:0;z-index:5;background:rgba(243,246,247,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{font-weight:800;font-variation-settings:"wdth" 120;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  nav a{color:var(--ink);text-decoration:none;font-size:.95rem}
+  nav a:hover{color:var(--river)}
+  .lang{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:.85rem;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer}
+  .lang:hover{background:var(--ink);color:var(--paper)}
+  @media (max-width:760px){nav ul{display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:96px 0 84px;border-bottom:1px solid var(--line)}
+  .hero svg.topo{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero .wrap{position:relative;z-index:1}
+  .coords{font-size:.9rem;color:var(--muted);margin:0 0 18px}
+  .coords b{color:var(--valle);font-weight:600}
+  h1{margin:0;font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(2.8rem,8.4vw,6.6rem);line-height:.92;letter-spacing:-.03em;max-width:11ch}
+  .role{margin:26px 0 0;font-size:clamp(1.2rem,2.3vw,1.6rem);font-weight:500;font-variation-settings:"wdth" 88;max-width:34ch;line-height:1.35}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--river)}
+  .btn.primary{background:var(--river);color:#fff}
+  .btn.primary:hover{background:var(--valle);border-color:var(--valle);color:#fff}
+  .btn.ghost{color:var(--river);background:rgba(255,255,255,.6)}
+  .btn.ghost:hover{border-color:var(--valle);color:var(--valle)}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 30px;margin:44px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.98rem}
+  .facts strong{color:var(--ink)}
+
+  section{padding:84px 0}
+  h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;font-variation-settings:"wdth" 112;letter-spacing:-.02em;margin:0 0 14px;line-height:1.1}
+  .lede{color:var(--muted);max-width:var(--measure);margin:0 0 44px}
+
+  /* what I do */
+  .doing{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+  .doing h3{font-size:1.2rem;margin:0 0 8px;font-variation-settings:"wdth" 100;padding-top:14px;border-top:5px solid var(--c)}
+  .doing p{margin:0 0 10px;color:var(--ink)}
+  .doing .tools{color:var(--muted);font-size:.93rem}
+  @media (max-width:860px){.doing{grid-template-columns:1fr;gap:30px}}
+
+  /* featured project */
+  .featured{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start;margin-bottom:64px}
+  .featured figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .featured figure img{width:100%;height:auto;display:block}
+  .featured figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+  .featured h3{font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 12px;line-height:1.15;font-variation-settings:"wdth" 108}
+  .featured ul{padding-left:1.1em;margin:14px 0}
+  .featured li{margin:6px 0}
+  .stack{color:var(--muted);font-size:.93rem;margin:14px 0 18px}
+  @media (max-width:900px){.featured{grid-template-columns:1fr;gap:28px}}
+
+  .more{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 56px}
+  .more article{border-left:4px solid var(--c,var(--river));padding-left:20px}
+  .more h3{margin:0 0 6px;font-size:1.2rem}
+  .more p{margin:0 0 8px}
+  .status{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ink);background:var(--amber);padding:2px 9px;border-radius:999px;margin-bottom:8px}
+  @media (max-width:760px){.more{grid-template-columns:1fr}}
+
+  /* experience timeline (real sequence) */
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);max-width:860px}
+  .timeline li{position:relative;padding:0 0 38px 30px}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--river)}
+  .timeline li.now::before{background:var(--valle);border-color:var(--valle)}
+  .when{color:var(--muted);font-size:.92rem}
+  .timeline h3{margin:2px 0 6px;font-size:1.15rem}
+  .timeline p{margin:0;max-width:var(--measure)}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 56px;max-width:960px}
+  .edu div{padding-top:12px;border-top:1px solid var(--line)}
+  .edu h3{margin:0;font-size:1.1rem}
+  .edu p{margin:4px 0 0;color:var(--muted)}
+  .edu .key h3{color:var(--river)}
+  @media (max-width:760px){.edu{grid-template-columns:1fr}}
+
+  /* contact */
+  .contact{background:var(--river);color:#fff}
+  .contact h2{color:#fff}
+  .contact p{max-width:var(--measure);color:#D6E4EC}
+  .contact a{color:#fff}
+  .contact .btn.primary{background:#fff;color:var(--river);border-color:#fff}
+  .contact .btn.primary:hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+  .contact .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+  footer{padding:26px 0;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Daniel Gómez Sermeño</a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a></li>
+        <li><a href="#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a></li>
+        <li><a href="#formacion"><span lang="es">Formación</span><span lang="en">Education</span></a></li>
+        <li><a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a></li>
+      </ul>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Switch language">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <svg class="topo" id="topo" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="wrap">
+      <p class="coords"><b>Cali, Colombia</b> &nbsp;3°27′N 76°31′W</p>
+      <h1>Daniel Gómez Sermeño</h1>
+      <p class="role">
+        <span lang="es">Analista de datos y desarrollador full stack. Convierto datos y procesos manuales en herramientas que la gente usa para decidir.</span>
+        <span lang="en">Data analyst and full stack developer. I turn data and manual processes into tools people use to make decisions.</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos"><span lang="es">Ver proyectos</span><span lang="en">See projects</span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/danielgomezsermeno/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/danielgomez03" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <ul class="facts">
+        <li><strong>3+</strong> <span lang="es">años en datos y desarrollo</span><span lang="en">years in data and development</span></li>
+        <li><strong>Power BI · SQL · Python · React</strong></li>
+        <li><span lang="es">Inglés</span><span lang="en">English</span> <strong>C1</strong></li>
+        <li><span lang="es">Maestría en Ciencia de Datos e IA, en curso</span><span lang="en">MSc Data Science & AI, in progress</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="hago">
+    <div class="wrap">
+      <h2><span lang="es">Lo que hago</span><span lang="en">What I do</span></h2>
+      <p class="lede">
+        <span lang="es">Trabajo de punta a punta: desde sacar y limpiar los datos hasta el tablero o la aplicación que los pone en manos de quien decide.</span>
+        <span lang="en">I work end to end: from extracting and cleaning the data to the dashboard or app that puts it in the hands of decision makers.</span>
+      </p>
+      <div class="doing">
+        <div style="--c:var(--river)">
+          <h3><span lang="es">Análisis de datos y BI</span><span lang="en">Data analysis & BI</span></h3>
+          <p><span lang="es">Tableros que se usan todos los días para seguir KPIs, análisis estadístico y mapas temáticos para decisiones públicas.</span><span lang="en">Dashboards used daily to track KPIs, statistical analysis and thematic maps for public decision making.</span></p>
+          <p class="tools">Power BI · Looker Studio · SQL · Python · Excel · ArcGIS</p>
+        </div>
+        <div style="--c:var(--valle)">
+          <h3><span lang="es">Ingeniería de datos</span><span lang="en">Data engineering</span></h3>
+          <p><span lang="es">Pipelines ETL modulares con validación, calidad del dato medida y bases de datos con integridad y control de acceso.</span><span lang="en">Modular ETL pipelines with validation, measured data quality and databases with integrity and access control.</span></p>
+          <p class="tools">Python · pandas · PostgreSQL · SQLAlchemy · GitHub Actions · AWS</p>
+        </div>
+        <div style="--c:var(--amber)">
+          <h3><span lang="es">Desarrollo web</span><span lang="en">Web development</span></h3>
+          <p><span lang="es">Aplicaciones internas y sitios para clientes que reemplazan procesos manuales en Excel.</span><span lang="en">Internal apps and client websites that replace manual Excel processes.</span></p>
+          <p class="tools">React · Next.js · Node.js · NestJS · Power Platform</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+      <p class="lede"><span lang="es">Código abierto y trabajo con clientes que se puede revisar.</span><span lang="en">Open source code and client work you can review.</span></p>
+
+      <div class="featured">
+        <figure>
+          <img src="img/etl-tasa.png" alt="Gráfico de líneas: tasa por 100.000 habitantes en Colombia y el Valle del Cauca, 2015 a 2024" loading="lazy" width="991" height="410">
+          <figcaption><span lang="es">Salida de la capa gold: tasa nacional y del Valle del Cauca, 2015–2024.</span><span lang="en">Gold layer output: national and Valle del Cauca rate, 2015–2024.</span></figcaption>
+        </figure>
+        <div>
+          <h3><span lang="es">Pipeline ETL de datos abiertos de Colombia</span><span lang="en">ETL pipeline on Colombian open data</span></h3>
+          <p><span lang="es">Integra 26.558 registros de Medicina Legal (API de Datos Abiertos) con las proyecciones de población del DANE y calcula tasas nacionales, departamentales y municipales con indicadores de calidad del dato.</span><span lang="en">Combines 26,558 records from Colombia's Open Data API with DANE population projections and computes national, department and municipal rates with data quality indicators.</span></p>
+          <ul>
+            <li><span lang="es">Arquitectura medallón bronze → silver → gold con orquestador y módulos separados.</span><span lang="en">Bronze → silver → gold medallion architecture with an orchestrator and separate modules.</span></li>
+            <li><span lang="es">PostgreSQL en Neon con llaves foráneas, roles de acceso y 26 comprobaciones automáticas.</span><span lang="en">PostgreSQL on Neon with foreign keys, access roles and 26 automated checks.</span></li>
+            <li><span lang="es">GitHub Actions corre el ETL completo y las pruebas en cada cambio.</span><span lang="en">GitHub Actions runs the full ETL and the test suite on every change.</span></li>
+          </ul>
+          <p class="stack">Python · pandas · PostgreSQL · pytest · GitHub Actions</p>
+          <a class="btn primary" href="https://github.com/danielgomez03/etl-suicidios-colombia" target="_blank" rel="noopener"><span lang="es">Ver el código</span><span lang="en">View the code</span></a>
+        </div>
+      </div>
+
+      <div class="more">
+        <article style="--c:var(--river)">
+          <h3><span lang="es">Tablero ejecutivo para la Secretaría de Gobierno de Cali</span><span lang="en">Executive dashboard for Cali's Government Office</span></h3>
+          <p><span lang="es">Tablero para el despacho del Secretario de Gobierno, pensado para pantalla táctil y celular: prestadores de servicios, proyectos de acuerdo con el Concejo, empréstito y obras de infraestructura.</span><span lang="en">Dashboard for the Secretary of Government's office, built for a touch screen and mobile: service contractors, City Council agreements, public loan and infrastructure works.</span></p>
+          <p class="stack"><span lang="es">Proyecto institucional; datos reales no públicos.</span><span lang="en">Institutional project; real data is not public.</span></p>
+        </article>
+        <article style="--c:var(--valle)">
+          <h3><span lang="es">Habilitación de personal en React</span><span lang="en">Personnel vetting app in React</span></h3>
+          <p><span lang="es">Aplicación interna de la Alcaldía de Cali que reemplazó un proceso 100 % manual en Excel y redujo el ciclo de revisión de semanas a días.</span><span lang="en">Internal app for the Cali City Government that replaced a fully manual Excel process and cut the review cycle from weeks to days.</span></p>
+          <p class="stack">React · JavaScript</p>
+        </article>
+        <article style="--c:var(--amber)">
+          <span class="status"><span lang="es">En curso</span><span lang="en">In progress</span></span>
+          <h3><span lang="es">Predicción de daño sísmico en edificaciones</span><span lang="en">Seismic building damage prediction</span></h3>
+          <p><span lang="es">Modelo de machine learning con el dataset del terremoto de Gorkha (Nepal, 2015) y su traslado al contexto de Cali.</span><span lang="en">Machine learning model on the Gorkha (Nepal, 2015) earthquake dataset, adapted to the Cali context.</span></p>
+          <p class="stack">Python · scikit-learn</p>
+        </article>
+        <article style="--c:var(--amber)">
+          <span class="status"><span lang="es">En curso</span><span lang="en">In progress</span></span>
+          <h3><span lang="es">Churn y análisis de sentimiento en AWS</span><span lang="en">Churn and sentiment analysis on AWS</span></h3>
+          <p><span lang="es">Arquitectura serverless para predecir abandono de clientes con señales de sentimiento: Lambda en VPC privada, Step Functions, EventBridge y DynamoDB.</span><span lang="en">Serverless architecture to predict customer churn using sentiment signals: Lambda in a private VPC, Step Functions, EventBridge and DynamoDB.</span></p>
+          <p class="stack">AWS · Python</p>
+        </article>
+        <article style="--c:var(--river)">
+          <h3><span lang="es">Sitios para clientes con Daka Lab</span><span lang="en">Client websites with Daka Lab</span></h3>
+          <p><span lang="es">Sitios en producción construidos con mi socio en Daka Lab:</span><span lang="en">Live sites built with my partner at Daka Lab:</span>
+            <a href="https://eimas.com.co" target="_blank" rel="noopener">EIMAS</a>,
+            <a href="https://serenehomecleaning.com" target="_blank" rel="noopener">Serene Home Cleaning</a>,
+            <a href="https://sucursales.granlangostino.com" target="_blank" rel="noopener">Gran Langostino</a>.</p>
+        </article>
+        <article style="--c:var(--valle)">
+          <h3>1337 Elite Gaming Store</h3>
+          <p><span lang="es">E-commerce full stack en equipo (proyecto final de Henry) con pagos, autenticación con Google y Auth0, y analítica.</span><span lang="en">Team full stack e-commerce (Henry capstone) with payments, Google/Auth0 sign-in and analytics.</span></p>
+          <p class="stack">Next.js · Redux · Node · Express · PostgreSQL · <a href="https://github.com/danielgomez03/Elite-1337-Gaming-store" target="_blank" rel="noopener"><span lang="es">código</span><span lang="en">code</span></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
+      <p class="lede"><span lang="es">Del más reciente al más antiguo.</span><span lang="en">Most recent first.</span></p>
+      <ol class="timeline">
+        <li class="now">
+          <span class="when">2025 – <span lang="es">hoy</span><span lang="en">present</span></span>
+          <h3><span lang="es">Analista de datos</span><span lang="en">Data Analyst</span> · Alcaldía de Santiago de Cali</h3>
+          <p><span lang="es">Más de 7 tableros en Power BI y Looker Studio para 3 equipos; histórico electoral de Colombia desde 2014 con más de 50 mapas en ArcGIS; análisis en Python y SQL.</span><span lang="en">7+ Power BI and Looker Studio dashboards for 3 teams; Colombia's electoral history since 2014 with 50+ ArcGIS maps; analysis in Python and SQL.</span></p>
+        </li>
+        <li class="now">
+          <span class="when">2020 – <span lang="es">hoy</span><span lang="en">present</span></span>
+          <h3><span lang="es">Cofundador y desarrollador</span><span lang="en">Co-founder and developer</span> · Daka Lab</h3>
+          <p><span lang="es">Proyectos web, de datos y automatización para clientes, de los requerimientos al despliegue.</span><span lang="en">Web, data and automation projects for clients, from requirements to deployment.</span></p>
+        </li>
+        <li>
+          <span class="when">2024 – 2025</span>
+          <h3><span lang="es">Estratega digital</span><span lang="en">Digital Strategist</span> · Alcaldía de Santiago de Cali</h3>
+          <p><span lang="es">Reestructuré bases de contenido y flujos de reportería para campañas institucionales.</span><span lang="en">Restructured content databases and reporting workflows for institutional campaigns.</span></p>
+        </li>
+        <li>
+          <span class="when">2023 – 2025</span>
+          <h3><span lang="es">Especialista en análisis y visualización de datos</span><span lang="en">Data Visualization Specialist</span> · Astro Corp</h3>
+          <p><span lang="es">Unifiqué 7 bases de datos en modelos de reportería en Power BI para marketing, inventario y operaciones.</span><span lang="en">Consolidated 7 databases into Power BI reporting models for marketing, inventory and operations.</span></p>
+        </li>
+        <li>
+          <span class="when">2023 – 2024</span>
+          <h3><span lang="es">Consultor de desarrollo web</span><span lang="en">Web Development Consultant</span> · Intelecto Services</h3>
+          <p><span lang="es">Interfaces en React y automatizaciones en Power Platform para clientes como Ecopetrol y Eficacia.</span><span lang="en">React interfaces and Power Platform automation for clients such as Ecopetrol and Eficacia.</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="formacion" style="padding-top:0">
+    <div class="wrap">
+      <h2><span lang="es">Formación</span><span lang="en">Education</span></h2>
+      <div class="edu">
+        <div class="key"><h3><span lang="es">Maestría en Ciencia de Datos e Inteligencia Artificial</span><span lang="en">MSc in Data Science & Artificial Intelligence</span></h3><p>Universidad Autónoma de Occidente · <span lang="es">en curso</span><span lang="en">in progress</span></p></div>
+        <div class="key"><h3><span lang="es">Tecnólogo en Análisis y Desarrollo de Software</span><span lang="en">Technologist in Software Analysis & Development</span></h3><p>SENA · <span lang="es">en curso</span><span lang="en">in progress</span></p></div>
+        <div><h3>Full Stack Web Developer</h3><p>Henry · 2023</p></div>
+        <div><h3><span lang="es">Inglés C1</span><span lang="en">English C1</span></h3><p>Cambridge English</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <h2><span lang="es">Hablemos</span><span lang="en">Let's talk</span></h2>
+      <p><span lang="es">Busco roles de Data Analyst, BI, Data Engineering o Full Stack, en remoto o en Cali. Puedo empezar de inmediato.</span><span lang="en">I'm looking for Data Analyst, BI, Data Engineering or Full Stack roles, remote or in Cali. Available immediately.</span></p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:danielgome.serme@gmail.com"><span lang="es">Escribirme</span><span lang="en">Email me</span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/danielgomezsermeno/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Daniel Gómez Sermeño</div></footer>
+
+<script>
+  // Topographic contour lines: a quiet nod to the GIS work, drawn once.
+  (function(){
+    const svg=document.getElementById('topo');
+    const W=1400,H=620; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const peaks=[[1130,250,170],[1290,520,120],[950,560,95],[1360,110,80]];
+    const f=(x,y)=>peaks.reduce((s,[px,py,r])=>s+Math.exp(-((x-px)**2+(y-py)**2)/(2*r*r)),0)+0.035*Math.sin((x+y)/160);
+    const levels=11, ns='http://www.w3.org/2000/svg';
+    for(let k=1;k<=levels;k++){
+      const lv=k/levels*1.05; let d='';
+      // marching squares on a coarse grid
+      const s=8;
+      for(let x=0;x<W;x+=s)for(let y=0;y<H;y+=s){
+        const a=f(x,y)>lv,b=f(x+s,y)>lv,c=f(x+s,y+s)>lv,e=f(x,y+s)>lv;
+        const idx=(a?8:0)|(b?4:0)|(c?2:0)|(e?1:0); if(idx===0||idx===15)continue;
+        const va=f(x,y),vb=f(x+s,y),vc=f(x+s,y+s),ve=f(x,y+s),t=(p,q)=>(lv-p)/(q-p);const T=[x+s*t(va,vb),y],R=[x+s,y+s*t(vb,vc)],B=[x+s*t(ve,vc),y+s],L=[x,y+s*t(va,ve)];
+        const segs={1:[L,B],2:[B,R],3:[L,R],4:[T,R],5:[T,L,B,R],6:[T,B],7:[T,L],8:[T,L],9:[T,B],10:[T,R,L,B],11:[T,R],12:[L,R],13:[B,R],14:[L,B]}[idx];
+        for(let i=0;i<segs.length;i+=2)d+=`M${segs[i][0]} ${segs[i][1]}L${segs[i+1][0]} ${segs[i+1][1]}`;
+      }
+      const p=document.createElementNS(ns,'path');
+      p.setAttribute('d',d);p.setAttribute('fill','none');
+      p.setAttribute('stroke',k===levels-3?'#2E7D5B':'#134B6B');
+      p.setAttribute('stroke-opacity',k===levels-3?.55:.16+k*.012);
+      p.setAttribute('stroke-width',k%4===0?1.6:1);
+      svg.appendChild(p);
+    }
+  })();
+  // Language toggle
+  (function(){
+    const root=document.documentElement, btn=document.getElementById('lang');
+    function set(l){root.dataset.lang=l;root.lang=l;btn.textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}}
+    let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+    set(saved||((navigator.language||'es').startsWith('es')?'es':'en'));
+    btn.addEventListener('click',()=>set(root.dataset.lang==='es'?'en':'es'));
+  })();
+</script>
+</body>
+</html>
