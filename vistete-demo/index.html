@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #151E3D;
+      --navy-2: #1B274A;
+      --gold: #F0C330;
+      --gold-dark: #E9B928;
+      --text-muted: #5B6584;
+      --text-muted-light: #DCE3F7;
+      --verde: #3F8A52;
+      --rojo: #C00000;
+      --gris: #9AA0A6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 16px 24px;
+      background: #eef1f5;
+      color: var(--navy);
+    }
+    .encabezado {
+      background: linear-gradient(160deg, var(--navy), var(--navy-2));
+      color: #fff;
+      margin: 0 -16px 20px;
+      padding: 22px 20px 18px;
+      border-radius: 0 0 14px 14px;
+      text-align: center;
+    }
+    .encabezado img.logo {
+      height: 46px;
+      margin-bottom: 10px;
+    }
+    .encabezado h1 {
+      font-size: 19px;
+      margin: 0 0 2px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: var(--gold);
+    }
+    .encabezado .subtitulo {
+      font-size: 12.5px;
+      color: var(--text-muted-light);
+      margin: 0;
+      font-weight: 500;
+    }
+    .franja-banner {
+      margin-top: 12px;
+      display: inline-block;
+      background: rgba(240,195,48,0.15);
+      border: 1px solid rgba(240,195,48,0.45);
+      color: var(--gold);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(21,30,61,0.08);
+      border: 1px solid #e4e8ee;
+    }
+    .card-titulo {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy-2);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0 0 10px;
+    }
+    .bienvenida-titulo {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+    .bienvenida-texto {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+    .bienvenida-texto:last-child { margin-bottom: 0; }
+    .bienvenida-destacado {
+      font-style: italic;
+      color: var(--text-muted);
+    }
+    .bienvenida-ubicacion {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      background: #eef1f5;
+      border-left: 3px solid var(--gold-dark);
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--navy);
+    }
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .mapa-wrapper { position: relative; padding-bottom: 65%; height: 0; overflow: hidden; border-radius: 8px; margin-top: 10px; }
+    .mapa-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .instructivo-lista {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .instructivo-lista li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--navy);
+      padding: 8px 0;
+      border-bottom: 1px solid #eef1f5;
+    }
+    .instructivo-lista li:last-child { border-bottom: none; padding-bottom: 0; }
+    .instructivo-lista li:first-child { padding-top: 0; }
+    .instructivo-lista li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--gold-dark);
+    }
+    label { display: block; font-size: 12.5px; font-weight: 600; color: #3a4356; margin: 12px 0 5px; }
+    .paso-subtitulo {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin: 18px 0 4px;
+      padding-top: 14px;
+      border-top: 1px solid #e4e8ee;
+    }
+    input[type=text], input[type=tel], textarea, select {
+      width: 100%;
+      padding: 14px 12px;
+      border: 1px solid #ccd3de;
+      border-radius: 7px;
+      font-size: 14.5px;
+      background: #fbfcfe;
+      font-family: inherit;
+    }
+    input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
+    input:not([type=checkbox]):focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy-2);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(27,39,74,0.28);
+    }
+    input[type=checkbox]:focus-visible {
+      outline: 3px solid var(--navy-2);
+      outline-offset: 2px;
+    }
+    textarea { min-height: 60px; resize: vertical; }
+    .fila-doble { display: flex; gap: 10px; }
+    .fila-doble > div { flex: 1; }
+    button {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.15s;
+      font-family: inherit;
+    }
+    button:hover { background: var(--navy-2); }
+    button:disabled { background: #a9bad3; cursor: not-allowed; }
+    button:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 2px; }
+    #btnBuscar {
+      background: #fff;
+      border: 2px solid var(--navy);
+      color: var(--navy);
+    }
+    #btnBuscar:hover { background: #eef1f5; }
+    #btnBuscar:disabled { border-color: #a9bad3; color: #a9bad3; background: #fff; }
+    .estado { font-size: 13px; margin-top: 10px; padding: 10px 12px; border-radius: 7px; display: none; line-height: 1.4; }
+    .estado.ok { background: #e1f5e9; color: #1c6b3f; display: block; }
+    .estado.error { background: #fce8e8; color: #a1332b; display: block; }
+    .estado.info { background: #e6edf7; color: var(--navy-2); display: block; }
+    .barra-progreso {
+      position: relative;
+      overflow: hidden;
+      height: 6px;
+      border-radius: 4px;
+      background: rgba(27,39,74,0.12);
+      margin-top: 8px;
+    }
+    .barra-progreso .relleno {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      width: 35%;
+      border-radius: 4px;
+      background: var(--navy-2);
+      animation: avance-barra 1.1s ease-in-out infinite;
+    }
+    @keyframes avance-barra {
+      0% { left: -35%; }
+      100% { left: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .barra-progreso .relleno { animation: none; left: 0; width: 100%; }
+    }
+    .pie-institucional {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 18px;
+      line-height: 1.5;
+    }
+
+    /* ---- Modal de resultado (éxito / error / bloqueado) ---- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(21,30,61,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-overlay[hidden] { display: none; }
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 26px 22px 22px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(21,30,61,0.35);
+    }
+    .modal-icono {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 26px;
+      color: #fff;
+    }
+    .modal-icono-exito { background: var(--verde); }
+    .modal-icono-error { background: var(--rojo); }
+    .modal-icono-bloqueado { background: var(--gold-dark); color: var(--navy); border: 2px solid var(--navy); }
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      color: var(--navy);
+    }
+    .modal-card p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .modal-card button { margin-top: 0; }
+  </style>
+</head>
+<body>
+<div id="demoBar" style="background:#fff4d6;color:#5a4300;font:500 14px/1.45 Montserrat,system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:1px solid #e9d38f">
+Demo con datos ficticios del aplicativo que construí en Google Apps Script. Prueba con los documentos <b>1000000001</b> (familia nueva), <b>1000000002</b> (reagendar) o <b>1000000003</b> (ya atendida). · <a href="../" style="color:#5a4300">Volver al portafolio</a></div>
+
+  <div class="encabezado">
+    
+    <h1>Vístete de Esperanza</h1>
+    <p class="subtitulo">Demo de portafolio · Entrega de ropa a familias del censo de damnificados</p>
+    <div class="franja-banner" id="franjaBanner" hidden></div>
+  </div>
+
+  <div id="pantallaFormulario">
+
+    <div class="card" id="cardBienvenida">
+      <p class="bienvenida-titulo">Una prenda es más que ropa. Es abrigo, es dignidad, es esperanza.</p>
+      <p class="bienvenida-texto">Hoy seguimos acompañando a las familias damnificadas por el terremoto. Empresas, fundaciones y personas nos hemos unido a Vístete de Colombia y la Alcaldía de Cali para entregarte a ti y a tu familia ropa nueva que podrás elegir.</p>
+      <p class="bienvenida-texto bienvenida-destacado">Regístrate para conocer el lugar, día y turno asignado para ir por tus prendas.</p>
+      <p class="bienvenida-ubicacion">📍 <strong>Punto de entrega:</strong> Avenida 2 Norte # 47-02, Corfecali</p>
+      <div class="mapa-wrapper">
+        <iframe src="https://www.google.com/maps?q=Avenida+2+Norte+%2347-02,+Cali,+Colombia&output=embed" title="Mapa del punto de entrega: Corfecali, Avenida 2 Norte # 47-02" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="card" id="cardVideo">
+      <div class="video-wrapper"><iframe id="videoFrame" title="Video de presentación: Vístete de Esperanza" src="" allowfullscreen></iframe></div>
+    </div>
+
+    <div class="card" id="cardInstructivo">
+      <p class="card-titulo">Instructivo</p>
+      <ul class="instructivo-lista" id="instructivoLista"></ul>
+    </div>
+
+    <!-- Modo mantenimiento (INSCRIPCIONES_CERRADAS en Code.gs): cuando está
+         activo, este es el ÚNICO contenido que se le muestra a la gente —
+         el JS de más abajo oculta TODO lo demás (bienvenida, video,
+         instructivo, aviso de elegibilidad, banner de franja y el Paso 1
+         completo), para que nadie llegue ni siquiera a ver el formulario
+         mientras el aplicativo está en mantenimiento. -->
+    <div class="card" id="cardCierre" hidden>
+      <p class="card-titulo">Inscripciones pausadas</p>
+      <p id="mensajeCierreTexto"></p>
+    </div>
+
+    <div class="estado info" id="avisoElegibilidad" style="display:none;"></div>
+
+    <div class="card" id="cardBusqueda">
+      <p class="card-titulo">Paso 1 · Verifica tu documento</p>
+      <div class="fila-doble">
+        <div>
+          <label for="cedula">Número de documento</label>
+          <input type="text" id="cedula" placeholder="Ej. 1234567890" inputmode="numeric" maxlength="20">
+        </div>
+        <div>
+          <label for="tipoDocumento">Tipo</label>
+          <select id="tipoDocumento">
+            <option value="CC">CC</option>
+            <option value="TI">TI</option>
+            <option value="CE">CE</option>
+            <option value="RC">RC</option>
+            <option value="PA">PA</option>
+            <option value="PPT">PPT</option>
+            <option value="NIT">NIT</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="btnBuscar">Buscar</button>
+      <div id="estadoBusqueda" class="estado"></div>
+
+      <div id="camposPersona" style="display:none;">
+        <p class="paso-subtitulo">Paso 2 · Confirma tus datos</p>
+
+        <label for="nombreCompleto">Nombre completo</label>
+        <input type="text" id="nombreCompleto">
+
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono">
+
+        <label for="direccion">Dirección</label>
+        <input type="text" id="direccion">
+
+        <label for="municipioVereda">Municipio/Vereda</label>
+        <input type="text" id="municipioVereda">
+
+        <label for="diaAsignado">Día asignado</label>
+        <select id="diaAsignado">
+          <option value="">Selecciona el día...</option>
+        </select>
+
+        <label for="franjaHoraria">Franja horaria</label>
+        <select id="franjaHoraria">
+          <option value="">Selecciona la franja...</option>
+        </select>
+
+        <label for="detalles">Detalles (opcional)</label>
+        <textarea id="detalles" placeholder="Notas adicionales"></textarea>
+
+        <button type="button" id="btnGuardar">Registrar mi cita</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="pie-institucional">Alcaldía de Santiago de Cali — Atención a la emergencia sísmica</p>
+
+  <!-- Modal de resultado (éxito / error / bloqueado) -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="modalTitulo" aria-describedby="modalMensaje">
+      <div class="modal-icono" id="modalIcono" aria-hidden="true"></div>
+      <h3 id="modalTitulo"></h3>
+      <p id="modalMensaje"></p>
+      <button type="button" id="modalBoton">Entendido</button>
+    </div>
+  </div>
+
+  <script src="mock-google-script-run.js"></script>
+  <script>
+    let datosPersonaActual = null;
+    let elementoConFocoPrevio = null;
+    let configGlobal = null;
+    let cronometroBusqueda = null;
+
+    // Actualiza las opciones de "Franja horaria" según el día elegido y el
+    // tamaño del hogar que se está registrando (si ya se buscó la cédula):
+    // deshabilita las franjas que no tienen cupo suficiente para ESA familia
+    // y muestra cuántos cupos quedan en cada una. Es solo una ayuda para no
+    // hacer perder tiempo a la gente — el chequeo que de verdad decide se
+    // repite en el servidor al guardar, por si la ocupación cambió mientras
+    // tanto.
+    function actualizarFranjasDisponibles() {
+      if (!configGlobal) return;
+      const dia = document.getElementById('diaAsignado').value;
+      const selectFranja = document.getElementById('franjaHoraria');
+      const valorPrevio = selectFranja.value;
+      const cupoPorDia = configGlobal.cupoPorFranjaPorDia || {};
+      const cupo = (dia && cupoPorDia[dia]) || Infinity;
+      const ocupacion = configGlobal.ocupacion || {};
+      const personasHogar = (datosPersonaActual && datosPersonaActual.personasHogar) || 1;
+      // Solo aplica si el día elegido es HOY (config.diaActual) — los demás
+      // días del evento, si todavía no llegan, están completos.
+      const franjasPasadasHoy = (dia && dia === configGlobal.diaActual)
+        ? (configGlobal.franjasPasadasHoy || [])
+        : [];
+
+      Array.from(selectFranja.options).forEach(function(opt) {
+        if (!opt.value) return; // "Selecciona la franja..."
+        if (!dia) {
+          opt.disabled = false;
+          opt.textContent = opt.value;
+          return;
+        }
+        if (franjasPasadasHoy.indexOf(opt.value) !== -1) {
+          opt.disabled = true;
+          opt.textContent = opt.value + ' — ya pasó esta franja';
+          return;
+        }
+        const ocupado = ocupacion[dia + '|' + opt.value] || 0;
+        const restante = cupo - ocupado;
+        if (restante < personasHogar) {
+          opt.disabled = true;
+          opt.textContent = opt.value + ' — sin cupo suficiente';
+        } else {
+          opt.disabled = false;
+          opt.textContent = opt.value + ' (' + restante + ' cupos disponibles)';
+        }
+      });
+
+      const opcionSeleccionada = selectFranja.options[selectFranja.selectedIndex];
+      selectFranja.value = (opcionSeleccionada && opcionSeleccionada.disabled) ? '' : valorPrevio;
+    }
+
+    // Antes de mostrar los cupos, se le pide al servidor el número real de
+    // ocupación en ese momento (no el que quedó guardado desde que cargó la
+    // página) — así, si alguien lleva un rato con el formulario abierto y
+    // mientras tanto se registraron otras familias, los cupos que ve siguen
+    // siendo los correctos. Se llama al cambiar de día y justo después de
+    // encontrar la cédula, que son los dos momentos en que la persona está
+    // a punto de elegir su franja.
+    function refrescarOcupacionYActualizar() {
+      if (!configGlobal) return;
+      google.script.run
+        .withSuccessHandler(function(ocupacion) {
+          configGlobal.ocupacion = ocupacion;
+          actualizarFranjasDisponibles();
+        })
+        .withFailureHandler(function() {
+          // Si el refresco falla, se sigue mostrando con el último dato que
+          // ya se tenía en vez de dejar al usuario sin nada.
+          actualizarFranjasDisponibles();
+        })
+        .obtenerOcupacion();
+    }
+
+    // ---------------- Modal genérico de resultado ----------------
+    function mostrarModal(tipo, titulo, mensaje, textoBoton, alCerrar) {
+      const overlay = document.getElementById('modalOverlay');
+      const icono = document.getElementById('modalIcono');
+      const tituloEl = document.getElementById('modalTitulo');
+      const mensajeEl = document.getElementById('modalMensaje');
+      const boton = document.getElementById('modalBoton');
+      const contenedorFormulario = document.getElementById('pantallaFormulario');
+
+      icono.className = 'modal-icono modal-icono-' + tipo;
+      icono.textContent = tipo === 'exito' ? '✔' : (tipo === 'bloqueado' ? '🔒' : '✕');
+      tituloEl.textContent = titulo;
+      mensajeEl.textContent = mensaje;
+      boton.textContent = textoBoton || 'Entendido';
+
+      elementoConFocoPrevio = document.activeElement;
+
+      function alPresionarTecla(evento) {
+        if (evento.key === 'Escape') cerrar();
+      }
+
+      function cerrar() {
+        overlay.hidden = true;
+        if ('inert' in HTMLElement.prototype) {
+          contenedorFormulario.inert = false;
+        } else {
+          contenedorFormulario.removeAttribute('aria-hidden');
+        }
+        document.removeEventListener('keydown', alPresionarTecla);
+        boton.onclick = null;
+        if (elementoConFocoPrevio && typeof elementoConFocoPrevio.focus === 'function') {
+          elementoConFocoPrevio.focus();
+        }
+        if (typeof alCerrar === 'function') alCerrar();
+      }
+
+      boton.onclick = cerrar;
+      document.addEventListener('keydown', alPresionarTecla);
+
+      if ('inert' in HTMLElement.prototype) {
+        contenedorFormulario.inert = true;
+      } else {
+        contenedorFormulario.setAttribute('aria-hidden', 'true');
+      }
+
+      overlay.hidden = false;
+      boton.focus();
+    }
+
+    function llamarConReintento(nombreFuncion, args, onExito, onErrorFinal, intento) {
+      intento = intento || 1;
+      const MAX_INTENTOS = 5;
+
+      google.script.run
+        .withSuccessHandler(onExito)
+        .withFailureHandler(function(error) {
+          if (intento >= MAX_INTENTOS) {
+            onErrorFinal(error);
+            return;
+          }
+          const espera = 800 * intento + Math.random() * 1000;
+          setTimeout(function() {
+            llamarConReintento(nombreFuncion, args, onExito, onErrorFinal, intento + 1);
+          }, espera);
+        })
+        [nombreFuncion].apply(null, args);
+    }
+
+    llamarConReintento('obtenerConfiguracion', [], function(config) {
+      configGlobal = config;
+      document.getElementById('videoFrame').src = config.videoUrl;
+      const listaInstructivo = document.getElementById('instructivoLista');
+      (config.instructivo || []).forEach(function(item) {
+        const li = document.createElement('li');
+        li.textContent = item;
+        listaInstructivo.appendChild(li);
+      });
+
+      const selectDia = document.getElementById('diaAsignado');
+      (config.dias || []).forEach(function(d) {
+        const opt = document.createElement('option');
+        opt.value = d.fecha;
+        opt.textContent = d.etiqueta;
+        selectDia.appendChild(opt);
+      });
+      if (config.diaActual) {
+        selectDia.value = config.diaActual;
+      }
+
+      const select = document.getElementById('franjaHoraria');
+      (config.franjas || []).forEach(function(f) {
+        const opt = document.createElement('option');
+        opt.value = f;
+        opt.textContent = f;
+        select.appendChild(opt);
+      });
+      if (config.franjaActual) {
+        select.value = config.franjaActual;
+      }
+
+      const banner = document.getElementById('franjaBanner');
+      if (config.diaActual && config.franjaActual) {
+        const etiquetaDia = (config.dias || []).filter(function(d) { return d.fecha === config.diaActual; })[0];
+        banner.textContent = (etiquetaDia ? etiquetaDia.etiqueta : config.diaActual) + ' · Franja actual: ' + config.franjaActual;
+      } else {
+        banner.textContent = config.mensajeFueraDeHorario || 'Fuera de las fechas u horario de atención';
+      }
+      banner.hidden = false;
+
+      // Tipos de documento: si el servidor pudo leer los códigos reales
+      // usados en la base RUD, se reemplazan las opciones fijas por esos
+      // valores exactos (evita que "CC" del formulario no coincida con lo
+      // que realmente hay en la columna tipo_documento del Sheet).
+      if (config.tiposDocumento && config.tiposDocumento.length) {
+        const selectTipo = document.getElementById('tipoDocumento');
+        selectTipo.innerHTML = '';
+        config.tiposDocumento.forEach(function(tipo) {
+          const opt = document.createElement('option');
+          opt.value = tipo;
+          opt.textContent = tipo;
+          selectTipo.appendChild(opt);
+        });
+      }
+
+      // Aviso de que esta semana el formulario es solo para reagendar citas
+      // pendientes (ver avisoElegibilidad en obtenerConfiguracion, Code.gs).
+      // Es solo contexto — el chequeo real que decide quién puede seguir
+      // pasa en el servidor cuando busca su cédula.
+      if (config.avisoElegibilidad) {
+        const avisoEl = document.getElementById('avisoElegibilidad');
+        avisoEl.textContent = config.avisoElegibilidad;
+        avisoEl.style.display = 'block';
+      }
+
+      // Cierre manual de inscripciones (ver INSCRIPCIONES_CERRADAS en
+      // Code.gs): va al final para que gane sobre cualquier otro ajuste de
+      // arriba (banner, selects, etc.). A propósito oculta TODO lo demás de
+      // la página (bienvenida/mapa, video, instructivo, aviso de
+      // elegibilidad, banner de franja y el Paso 1 completo) — mientras está
+      // activo, lo único que ve cualquiera que entre es la tarjeta
+      // "Inscripciones pausadas" con el mensaje de mantenimiento. Así no hay
+      // ninguna posibilidad de que alguien llegue a escribir su cédula (ni
+      // de que se distraiga leyendo el resto de la página) mientras el
+      // aplicativo está pausado.
+      if (config.inscripcionesCerradas) {
+        document.getElementById('mensajeCierreTexto').textContent = config.mensajeInscripcionesCerradas ||
+          'Por ahora no hay cupos disponibles. Espera nueva información de la Alcaldía.';
+        document.getElementById('cardCierre').hidden = false;
+        document.getElementById('cardBusqueda').hidden = true;
+        document.getElementById('cardBienvenida').hidden = true;
+        document.getElementById('cardVideo').hidden = true;
+        document.getElementById('cardInstructivo').hidden = true;
+        document.getElementById('avisoElegibilidad').style.display = 'none';
+        banner.hidden = true;
+        return;
+      }
+
+      actualizarFranjasDisponibles();
+    }, function(error) {
+      // Si falla la carga de configuración, quedan las opciones fijas de
+      // respaldo — no bloquea el resto del formulario.
+    });
+
+    document.getElementById('diaAsignado').addEventListener('change', refrescarOcupacionYActualizar);
+
+    document.getElementById('btnBuscar').addEventListener('click', function() {
+      const cedula = document.getElementById('cedula').value.trim();
+      const tipoDocumento = document.getElementById('tipoDocumento').value;
+      const estado = document.getElementById('estadoBusqueda');
+      const campos = document.getElementById('camposPersona');
+      const boton = this;
+
+      if (!cedula) {
+        estado.className = 'estado error';
+        estado.textContent = 'Escribe un número de documento.';
+        return;
+      }
+
+      estado.className = 'estado info';
+      estado.innerHTML = '<span id="textoEstadoBusqueda">Buscando en el censo… puede tardar unos segundos.</span>' +
+        '<div class="barra-progreso"><div class="relleno"></div></div>';
+      campos.style.display = 'none';
+      boton.disabled = true;
+      const textoOriginalBoton = boton.textContent;
+      boton.textContent = 'Buscando...';
+
+      clearTimeout(cronometroBusqueda);
+      cronometroBusqueda = setTimeout(function() {
+        const textoEstado = document.getElementById('textoEstadoBusqueda');
+        if (textoEstado) {
+          textoEstado.textContent = 'Sigue buscando… no cierres esta ventana, puede tardar hasta medio minuto.';
+        }
+      }, 6000);
+
+      llamarConReintento('buscarCedula', [cedula, tipoDocumento], function(resultado) {
+          clearTimeout(cronometroBusqueda);
+          boton.disabled = false;
+          boton.textContent = textoOriginalBoton;
+
+          if (!resultado.encontrado) {
+            estado.className = 'estado';
+            estado.textContent = '';
+            datosPersonaActual = null;
+            mostrarModal(
+              'error',
+              'No encontramos ese documento',
+              resultado.error || 'Verifica el número y el tipo de documento, y vuelve a intentar.',
+              'Entendido'
+            );
+            return;
+          }
+
+          if (resultado.hogarBloqueado && resultado.yaAsistio) {
+            // Ya recibió su ropa (queda marcado "Asistió" en Entregas,
+            // así se haya marcado DESPUÉS de armar Lista_Reagendar) — no
+            // tiene sentido dejarlo reagendar una cita de más.
+            estado.className = 'estado';
+            estado.textContent = '';
+            datosPersonaActual = null;
+            {
+              const info = resultado.bloqueoInfo;
+              const citaTexto = (info.diaAsignadoEtiqueta && info.franjaHoraria)
+                ? (' el ' + info.diaAsignadoEtiqueta + ', franja ' + info.franjaHoraria)
+                : '';
+              mostrarModal(
+                'exito',
+                'Esta familia ya recibió su ropa',
+                'Según nuestros registros, esta familia ya fue atendida' + citaTexto +
+                  '. No es necesario reagendar.',
+                'Entendido'
+              );
+            }
+            return;
+          }
+
+          if (resultado.hogarBloqueado && !resultado.puedeReagendar) {
+            // Bloqueo "de verdad" (ya tenía cita y no está habilitado para
+            // reagendar esta semana): se mantiene el aviso terminal de
+            // siempre, sin dejar seguir.
+            estado.className = 'estado';
+            estado.textContent = '';
+            datosPersonaActual = null;
+            {
+              const info = resultado.bloqueoInfo;
+              const citaTexto = (info.diaAsignadoEtiqueta && info.franjaHoraria)
+                ? (' La cita de tu familia es el ' + info.diaAsignadoEtiqueta + ', franja ' + info.franjaHoraria + '.')
+                : '';
+              mostrarModal(
+                'bloqueado',
+                'Esta familia ya tiene una cita',
+                'Ya se registró una cita para este hogar. La registró ' +
+                  info.nombreRecibio + ' el ' + info.fecha + '.' + citaTexto,
+                'Entendido'
+              );
+            }
+            return;
+          }
+
+          datosPersonaActual = resultado;
+          document.getElementById('nombreCompleto').value = resultado.nombreCompleto || '';
+          document.getElementById('telefono').value = resultado.telefono || '';
+          document.getElementById('direccion').value = resultado.direccion || '';
+          document.getElementById('municipioVereda').value = resultado.municipioVereda || '';
+          campos.style.display = 'block';
+
+          const botonGuardar = document.getElementById('btnGuardar');
+          if (resultado.hogarBloqueado && resultado.puedeReagendar) {
+            // Ya tenía cita (de los días 9-12) y está habilitado para
+            // reagendar: se deja seguir, pero eligiendo un día/franja NUEVO
+            // en vez de bloquearlo — btnGuardar va a llamar reagendarEntrega
+            // en vez de registrarEntrega (ver ese listener más abajo).
+            const info = resultado.bloqueoInfo;
+            const citaTexto = (info && info.diaAsignadoEtiqueta && info.franjaHoraria)
+              ? (info.diaAsignadoEtiqueta + ', franja ' + info.franjaHoraria)
+              : 'la jornada anterior';
+            estado.className = 'estado info';
+            estado.textContent = 'Tu familia ya tenía una cita para ' + citaTexto +
+              '. Elige el nuevo día y franja para reagendarla.';
+            botonGuardar.textContent = 'Reagendar mi cita';
+          } else {
+            estado.className = 'estado ok';
+            estado.textContent = 'Documento encontrado. Verifica los datos antes de guardar.';
+            botonGuardar.textContent = 'Registrar mi cita';
+          }
+          refrescarOcupacionYActualizar();
+        }, function(error) {
+          clearTimeout(cronometroBusqueda);
+          boton.disabled = false;
+          boton.textContent = textoOriginalBoton;
+          estado.className = 'estado error';
+          estado.textContent = 'El sistema está muy ocupado en este momento. Espera unos segundos y presiona Buscar de nuevo.';
+        });
+    });
+
+    document.getElementById('btnGuardar').addEventListener('click', function() {
+      if (!datosPersonaActual) return;
+
+      const diaAsignado = document.getElementById('diaAsignado').value;
+      if (!diaAsignado) {
+        mostrarModal('error', 'Falta el día', 'Selecciona el día del evento que le corresponde a la persona.', 'Entendido');
+        return;
+      }
+
+      const franjaHoraria = document.getElementById('franjaHoraria').value;
+      if (!franjaHoraria) {
+        mostrarModal('error', 'Falta la franja horaria', 'Selecciona la franja horaria de 1 hora que le corresponde a la persona.', 'Entendido');
+        return;
+      }
+
+      const boton = this;
+      boton.disabled = true;
+      boton.textContent = 'Guardando...';
+
+      const datos = {
+        numeroDocumento: datosPersonaActual.numeroDocumento,
+        tipoDocumento: datosPersonaActual.tipoDocumento,
+        nombreCompleto: document.getElementById('nombreCompleto').value.trim(),
+        telefono: document.getElementById('telefono').value.trim(),
+        direccion: document.getElementById('direccion').value.trim(),
+        municipioVereda: document.getElementById('municipioVereda').value.trim(),
+        idEmergencia: datosPersonaActual.idEmergencia,
+        numeroFormulario: datosPersonaActual.numeroFormulario,
+        hogarKey: datosPersonaActual.hogarKey,
+        diaAsignado: diaAsignado,
+        franjaHoraria: franjaHoraria,
+        detalles: document.getElementById('detalles').value.trim()
+      };
+
+      const esReagenda = !!(datosPersonaActual.hogarBloqueado && datosPersonaActual.puedeReagendar);
+      intentarGuardar(datos, boton, 1, esReagenda);
+    });
+
+    // El backend puede responder { exito:false, error:'...ocupado...' } cuando
+    // no logró tomar el lock (respuesta normal de RPC, no una excepción), así
+    // que ese caso también necesita reintento automático con espera, igual
+    // que withFailureHandler — si no, el usuario tiene que darle clic de
+    // nuevo a mano bajo carga alta.
+    //
+    // esReagenda decide si se llama registrarEntrega (Grupo B, cita nueva) o
+    // reagendarEntrega (Grupo A, mueve la cita que ya tenía de los días
+    // 9-12) — ver el listener de btnGuardar de arriba.
+    function intentarGuardar(datos, boton, intento, esReagenda) {
+      const MAX_INTENTOS_OCUPADO = 4;
+      const nombreRpc = esReagenda ? 'reagendarEntrega' : 'registrarEntrega';
+      const textoBotonOriginal = esReagenda ? 'Reagendar mi cita' : 'Registrar mi cita';
+
+      llamarConReintento(nombreRpc, [datos], function(resultado) {
+          if (!resultado.exito) {
+            const sistemaOcupado = /ocupado/i.test(resultado.error || '');
+            if (sistemaOcupado && intento < MAX_INTENTOS_OCUPADO) {
+              const espera = 1000 * intento + Math.random() * 1000;
+              setTimeout(function() { intentarGuardar(datos, boton, intento + 1, esReagenda); }, espera);
+              return;
+            }
+            boton.disabled = false;
+            boton.textContent = textoBotonOriginal;
+            mostrarModal('error', esReagenda ? 'No se pudo reagendar' : 'No se pudo registrar', resultado.error, 'Entendido');
+            return;
+          }
+          const diaInfo = ((configGlobal && configGlobal.dias) || []).filter(function(d) {
+            return d.fecha === datos.diaAsignado;
+          })[0];
+          const diaTexto = diaInfo ? diaInfo.etiqueta : datos.diaAsignado;
+
+          mostrarModal(
+            'exito',
+            esReagenda ? '¡Cita reagendada con éxito!' : '¡Cita registrada con éxito!',
+            'Tu formulario se envió correctamente. Preséntate el ' + diaTexto + ', en la franja de ' +
+              datos.franjaHoraria + ', en el punto de entrega (Avenida 2 Norte # 47-02, Corfecali) con tu documento.',
+            'Listo',
+            function() { location.reload(); }
+          );
+        }, function(error) {
+          boton.disabled = false;
+          boton.textContent = textoBotonOriginal;
+          mostrarModal('error', 'Sistema ocupado', 'El sistema está muy ocupado. Por favor intenta de nuevo en unos segundos.', 'Entendido');
+        });
+    }
+  </script>
+</body>
+</html>
