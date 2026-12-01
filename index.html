@@ -81,8 +81,11 @@
   .more article{border-left:4px solid var(--c,var(--river));padding-left:20px}
   .more h3{margin:0 0 6px;font-size:1.2rem}
   .more p{margin:0 0 8px}
+  .shots + .btn{margin-top:16px}
+  .impact{font-size:.95rem;color:var(--ink,#16232e)}
+  .impact b{font-weight:700}
   .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-  .shots img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+  .shots img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;border-radius:6px;border:1px solid var(--line)}
   .status{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ink);background:var(--amber);padding:2px 9px;border-radius:999px;margin-bottom:8px}
   @media (max-width:760px){.more{grid-template-columns:1fr}}
 
@@ -145,6 +148,7 @@
         <a class="btn primary" href="#proyectos"><span lang="es">Ver proyectos</span><span lang="en">See projects</span></a>
         <a class="btn ghost" href="https://www.linkedin.com/in/danielgomezsermeno/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/danielgomez03" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="cv/Daniel_Gomez_Sermeno_CV_Data_Analyst.pdf" target="_blank" rel="noopener"><span lang="es">Descargar CV</span><span lang="en">Download CV</span></a>
       </div>
       <ul class="facts">
         <li><strong>3+</strong> <span lang="es">años en datos y desarrollo</span><span lang="en">years in data and development</span></li>
@@ -210,17 +214,28 @@
           <h3><span lang="es">Tablero ejecutivo para la Secretaría de Gobierno de Cali</span><span lang="en">Executive dashboard for Cali's Government Office</span></h3>
           <p><span lang="es">Tablero para el despacho del Secretario de Gobierno, pensado para pantalla táctil y celular: prestadores de servicios, proyectos de acuerdo con el Concejo, empréstito y obras de infraestructura.</span><span lang="en">Dashboard for the Secretary of Government's office, built for a touch screen and mobile: service contractors, City Council agreements, public loan and infrastructure works.</span></p>
           <p class="stack">HTML · JavaScript · ECharts · Python (ETL de SECOP II, CUIPO y Concejo)</p>
+          <div class="shots">
+            <a href="img/tablero-resumen.jpg" target="_blank" rel="noopener"><img src="img/tablero-resumen.jpg" alt="Resumen del tablero ejecutivo" loading="lazy"></a>
+            <a href="img/tablero-obras.jpg" target="_blank" rel="noopener"><img src="img/tablero-obras.jpg" alt="Módulo de seguimiento de obras con mapa" loading="lazy"></a>
+            <a href="img/tablero-concejo.jpg" target="_blank" rel="noopener"><img src="img/tablero-concejo.jpg" alt="Módulo de proyectos de acuerdo del Concejo" loading="lazy"></a>
+          </div>
           <a class="btn primary" href="tablero-demo/app.html" target="_blank" rel="noopener"><span lang="es">Ver la demo (datos ficticios)</span><span lang="en">Open the demo (mock data)</span></a>
         </article>
         <article style="--c:var(--valle)">
           <h3><span lang="es">Vístete de Esperanza: citas para entrega de ropa</span><span lang="en">Vístete de Esperanza: clothing pick-up scheduler</span></h3>
           <p><span lang="es">Aplicativo web de la Alcaldía de Cali para que las familias damnificadas por el sismo validaran su documento contra el censo y escogieran día y franja. Cupos por franja medidos en personas, una cita por hogar, reagendamiento y control de concurrencia con LockService.</span><span lang="en">Web app for the City of Cali where earthquake-affected families validated their ID against the official census and booked a day and time slot. Per-person slot capacity, one booking per household, rescheduling and concurrency control with LockService.</span></p>
+          <p class="impact"><span lang="es"><b>2.780</b> familias agendaron por el aplicativo · <b>2.910</b> familias y <b>8.602</b> personas atendidas en la campaña · <b>43.010</b> prendas entregadas</span><span lang="en"><b>2,780</b> families booked through the app · <b>2,910</b> families and <b>8,602</b> people served in the campaign · <b>43,010</b> garments delivered</span></p>
           <p class="stack">Google Apps Script · Google Sheets · JavaScript · <a href="https://github.com/danielgomez03/vistete-de-esperanza-app" target="_blank" rel="noopener"><span lang="es">código</span><span lang="en">code</span></a></p>
+          <div class="shots">
+            <a href="img/vistete-1.jpg" target="_blank" rel="noopener"><img src="img/vistete-1.jpg" alt="Pantalla de bienvenida del aplicativo" loading="lazy"></a>
+            <a href="img/vistete-2.jpg" target="_blank" rel="noopener"><img src="img/vistete-2.jpg" alt="Confirmación de datos y elección de franja" loading="lazy"></a>
+            <a href="img/vistete-3.jpg" target="_blank" rel="noopener"><img src="img/vistete-3.jpg" alt="Cita registrada con éxito" loading="lazy"></a>
+          </div>
           <a class="btn primary" href="vistete-demo/" target="_blank" rel="noopener"><span lang="es">Probar la demo (datos ficticios)</span><span lang="en">Try the demo (mock data)</span></a>
         </article>
         <article style="--c:var(--river)">
           <h3><span lang="es">Análisis electoral en Power BI</span><span lang="en">Electoral analysis in Power BI</span></h3>
-          <p><span lang="es">Tablero que hice en la Alcaldía de Cali con resultados electorales oficiales de 2018 a 2023, del nivel nacional hasta la mesa: votos por candidato, partido, comuna, puesto y mesa; votos en blanco, nulos y no marcados; mapa de puestos de votación y comparativo entre años.</span><span lang="en">Dashboard I built at the City of Cali on official 2018–2023 election results, from national level down to the polling table: votes by candidate, party, district, polling station and table; blank, null and unmarked votes; polling-station map and year-over-year comparison.</span></p>
+          <p><span lang="es">Tablero que hice en la Alcaldía de Cali con resultados electorales oficiales de 2018 a 2023, del nivel nacional hasta la mesa: votos por candidato, partido, comuna, puesto y mesa; votos en blanco, nulos y no marcados; mapa de puestos de votación y comparativo entre años. Mis tableros los usan más de 20 personas.</span><span lang="en">Dashboard I built at the City of Cali on official 2018–2023 election results, from national level down to the polling table: votes by candidate, party, district, polling station and table; blank, null and unmarked votes; polling-station map and year-over-year comparison. My dashboards have 20+ regular users.</span></p>
           <p class="stack">Power BI · DAX · Power Query</p>
           <div class="shots">
             <a href="img/pbi-electoral-general.jpg" target="_blank" rel="noopener"><img src="img/pbi-electoral-general.jpg" alt="Resumen general de resultados electorales con totales y votos por partido y candidato" loading="lazy" width="1050" height="545"></a>
@@ -228,9 +243,20 @@
             <a href="img/pbi-electoral-comparativo.jpg" target="_blank" rel="noopener"><img src="img/pbi-electoral-comparativo.jpg" alt="Comparativo anual de candidatos y partidos" loading="lazy" width="1033" height="543"></a>
           </div>
         </article>
+        <article style="--c:var(--river)">
+          <h3><span lang="es">Big Data Valle del Cauca: base geoespacial</span><span lang="en">Big Data Valle del Cauca: geospatial database</span></h3>
+          <p><span lang="es">Base PostgreSQL/PostGIS que integra 75 fuentes públicas (DANE, Registraduría, SECOP, Policía, IDESC, RUES) sobre la malla territorial de los 42 municipios del Valle, hasta barrio, manzana y mesa de votación. Cada fila guarda de qué fuente salió y cuándo se cargó.</span><span lang="en">PostgreSQL/PostGIS database integrating 75 public sources (DANE, electoral registry, SECOP, police, IDESC, RUES) on the territorial grid of the 42 municipalities of Valle del Cauca, down to neighborhood, census block and polling table. Every row records its source and load date.</span></p>
+          <p class="impact"><span lang="es"><b>26 millones</b> de filas · <b>49</b> tablas · <b>94</b> scripts de carga en Python · fichas municipales y mapas generados desde la base</span><span lang="en"><b>26 million</b> rows · <b>49</b> tables · <b>94</b> Python loaders · municipal profiles and maps generated from the database</span></p>
+          <p class="stack">PostgreSQL · PostGIS · Python · GeoPandas · SQL · QGIS</p>
+          <div class="shots">
+            <a href="img/bigdata-ficha.jpg" target="_blank" rel="noopener"><img src="img/bigdata-ficha.jpg" alt="Ficha municipal generada desde la base" loading="lazy"></a>
+            <a href="img/bigdata-homicidios.jpg" target="_blank" rel="noopener"><img src="img/bigdata-homicidios.jpg" alt="Mapa de tasa de homicidios por barrio en Cali, 2012 a 2024" loading="lazy"></a>
+            <a href="img/bigdata-puntos.jpg" target="_blank" rel="noopener"><img src="img/bigdata-puntos.jpg" alt="Homicidios en Cali en 2021 con ubicación exacta" loading="lazy"></a>
+          </div>
+        </article>
         <article style="--c:var(--valle)">
           <h3><span lang="es">Habilitación de personal en React</span><span lang="en">Personnel vetting app in React</span></h3>
-          <p><span lang="es">Aplicación interna de la Alcaldía de Cali que reemplazó un proceso 100 % manual en Excel y redujo el ciclo de revisión de semanas a días.</span><span lang="en">Internal app for the Cali City Government that replaced a fully manual Excel process and cut the review cycle from weeks to days.</span></p>
+          <p><span lang="es">Aplicación interna de la Alcaldía de Cali por la que pasa la habilitación de los contratistas de prestación de servicios (más de 10.000 al año). Reemplazó un proceso 100 % manual en Excel y redujo el ciclo de revisión de semanas a días.</span><span lang="en">Internal app the Cali City Government uses to vet its service contractors (10,000+ a year). It replaced a fully manual Excel process and cut the review cycle from weeks to days.</span></p>
           <p class="stack">React · JavaScript</p>
         </article>
         <article style="--c:var(--amber)">
@@ -314,6 +340,8 @@
       <div class="cta">
         <a class="btn primary" href="mailto:danielgome.serme@gmail.com"><span lang="es">Escribirme</span><span lang="en">Email me</span></a>
         <a class="btn ghost" href="https://www.linkedin.com/in/danielgomezsermeno/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="cv/Daniel_Gomez_Sermeno_CV_Data_Analyst.pdf" target="_blank" rel="noopener"><span lang="es">CV Data</span><span lang="en">Data CV</span></a>
+        <a class="btn ghost" href="cv/Daniel_Gomez_Sermeno_CV_Developer.pdf" target="_blank" rel="noopener"><span lang="es">CV Desarrollo</span><span lang="en">Developer CV</span></a>
       </div>
     </div>
   </section>
